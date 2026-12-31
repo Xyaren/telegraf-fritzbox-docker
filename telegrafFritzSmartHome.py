@@ -51,19 +51,12 @@ def extractvar(answer, variable, integer=False, string=True, name=""):
     return avar
 
 def assemblevar(*args):
-    data = ','.join(list(args))+','
-    #cleaning up output
-    data = data.replace("New", "")
-    data = data.replace(",,",",")
-    data = data.replace(",,",",")
-    data = data.replace(",,",",")
-    data = data.replace(",,",",")
-    data = data[:-1]
-    return data
+    return ','.join(arg.replace("New", "") for arg in args if arg)
 
 def influxrow(tag, data):
-    influx = FRITZBOX_ID + ',source=' + tag + ' ' + data
-    print(influx)
+    if data:
+        influx = FRITZBOX_ID + ',source=' + tag + ' ' + data
+        print(influx)
 
 # Connect to the FritzBox
 args = get_cli_arguments()

@@ -54,20 +54,13 @@ def extractvar(answer, variable, integer=False, string=True, name=""):
 
 
 def assemblevar(*args):
-    data = ','.join(list(args)) + ','
-    # cleaning up output
-    data = data.replace("New", "")
-    data = data.replace(",,", ",")
-    data = data.replace(",,", ",")
-    data = data.replace(",,", ",")
-    data = data.replace(",,", ",")
-    data = data[:-1]
-    return data
+    return ','.join(arg.replace("New", "") for arg in args if arg)
 
 
 def influxrow(tag, data):
-    influx = FRITZBOX_ID + ',' + fbName + ',source=' + tag + ' ' + data
-    print(influx)
+    if data:
+        influx = FRITZBOX_ID + ',' + fbName + ',source=' + tag + ' ' + data
+        print(influx)
 
 
 # Speccialist Stats that have to be assembled (counted) ourselfes
